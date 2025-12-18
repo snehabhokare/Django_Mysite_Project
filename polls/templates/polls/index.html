@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <title>Mysite Website</title>
+  </head>
+  <body>
+    <header class="p-3 text-bg-dark">
+      <div class="container">
+        <div
+          class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start"
+        >
+          <a
+            href="/"
+            class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none"
+          >
+            <svg
+              class="bi me-2"
+              width="40"
+              height="32"
+              role="img"
+              aria-label="Bootstrap"
+            >
+              <use xlink:href="#bootstrap"></use>
+            </svg>
+          </a>
+          <ul
+            class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0"
+          >
+            <li><a href="{%url 'polls:index'%}" class="btn btn-warning">Home</a></li>
+            &nbsp;
+            <li><a href="{%url 'polls:add_question'%}" class="btn btn-info">Add Question</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <h1 class="text-center">Polls Question list:</h1>
+    <ul>
+      {% for quest in questions %}
+      
+      <div
+        class="modal modal-sheet position-static d-block bg-body-secondary p-4 py-md-5"
+        tabindex="-1"
+        role="dialog"
+        id="modalChoice"
+      >
+        <div class="modal-dialog">
+          <div class="modal-content rounded-3 shadow">
+            <div class="modal-body p-4 text-center">
+              <h5 class="mb-0">{{quest.question_text}} &nbsp;&nbsp;&nbsp;<a href="{% url 'polls:edit_question' quest.id %}"><i class="bi bi-pencil"></i></a></h5>
+              <p class="mb-0">
+                {{quest.pub_date}}
+              </p>
+              {% for ch in quest.choice_set.all %}
+              <ol class="list-group list-group-numbered">
+                <li class="list-group-item d-flex justify-content-between align-items-start">
+                  <div class="ms-2 me-auto">
+                    <div class="fw-bold">{{ch.choice_text}}</div>
+                  </div>
+                 <a href="{% url 'polls:downvote' quest.id ch.id %}"><i class="bi bi-caret-down-fill"></i></a>
+                  <span class="badge text-bg-primary rounded-pill">{{ch.votes}}</span>
+                  <a href="{% url 'polls:upvote' quest.id ch.id %}"><i class="bi bi-caret-up-fill"></i></a>
+                   <a href="{% url 'polls:choice_delete' quest.id ch.id %}"><i class="bi bi-trash"></i></a>
+
+                </li>
+              </ol>  
+              {% endfor %}
+            </div>
+            <div class="modal-footer flex-nowrap p-0">
+              <button
+                type="button"
+                class="btn btn-success btn-link fs-6 text-decoration-none col-6 py-3 m-0 rounded-0 border-end"
+              >
+                <strong><a href="{% url 'polls:add_choice' quest.id %}">Add Choice</a></strong>
+              </button>
+              <button
+                type="button"
+                class="btn btn-danger btn-link fs-6 text-decoration-none col-6 py-3 m-0 rounded-0"
+                data-bs-dismiss="modal"
+              >
+                <strong><a href="{% url 'polls:delete_question' quest.id %}">Delete Question</a></strong>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
